@@ -21,5 +21,8 @@ def handler(event, context):
 ### Publish
 6. `sntl login && sntl publish` 
 
+### Deploy
+7. `sntl deploy aws`
+
 ### Say Hello!
 7. `sntl invoke aws '{ "hello": "world!" }'`
