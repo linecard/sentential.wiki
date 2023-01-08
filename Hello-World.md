@@ -1,4 +1,4 @@
-# Hello World Example
+# Build Publish Deploy
 
 ### Preflight
 Make sure you have an ECR repository created named `hello_world` and that you have rights to it.
