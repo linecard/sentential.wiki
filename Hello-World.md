@@ -1,4 +1,4 @@
-# Hello World
+# Hello World Example
 
 ## Initialize
 First we need to initialize our project.
