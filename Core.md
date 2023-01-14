@@ -30,12 +30,17 @@ This means that when we deploy a lambda locally we will be verifying that all op
 Sentential doesn't implement anything special to handle dependencies. This is more a boon provided by container image based lambdas over the traditional `.zip` layer approach. Sentential completely drops the `.zip` based approach from it's consideration. Simply build whatever dependencies you need into your container via the standard `Dockerfile` approach.
 
 # Environment & Secrets
-Sentential strongly conventionalizes the concept of keeping secrets and even applications state outside of the repository. It provides strong mechanisms to document and enforce what configurations and secrets are necessary to deploy the application, but the values are stored in AWS SSM.
+Sentential strongly conventionalizes the concept of keeping secrets and even application configuration outside of source control. It provides strong mechanisms to document and enforce what configurations and secrets are necessary to deploy the application, but the values are stored in AWS SSM as opposed to some split of files and secret stores.
 
-There is a strong convention implemented around how secrets and environment variables are injected into your lambda at runtime. Instead of using language specific libraries to access SSM at runtime and provide said information at through various means, Senetential injects a binary and lambda execution wrapper which is called when a lambda "warms up". This injects all pertinent secrets and config into the lambda's environment.
+There is also a strong convention implemented around how secrets and environment variables are injected into your lambda at runtime. Instead of using language specific libraries to access SSM at runtime and provide said information at through various means, Senetential injects a binary and lambda execution wrapper which is called when a lambda "warms up". This injects all pertinent secrets and config into the lambda's environment.
 
 # Permissions
 Within every Sentential project there is a `policy.json` file. This file is templated. The templated values come from Sententials Ontology which contains access to your environment variables as well as knowledge about the current caller and AWS account. At deploy time this policy document is templated and applied to your lambda. The resultant credentials available to either your local or your AWS lambda will be identical in access.
+
+By default `policy.json` contains access grants to allow the lambda to be invoked, as well as to allow it to pull it's own enviroment/secrets from ssm.
+
+# Partitions
+Every Sentential project partitions it's state based on two fundamental keys. The `PARTITION` and the name of the repository. All resources including policies, roles, lambdas and SSM parameters are namespaced accordingly. By default, Sentential sets your `PARTITION` to equal your AWS user ID. Though it may make sense for you to apply a more readable/meaningful `PARTITION` name as default to your `~/.bashrc` or respective `rc` file.
 
 # Development Flow
 ## High Level
