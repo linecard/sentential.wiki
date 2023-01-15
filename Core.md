@@ -90,7 +90,7 @@ There is also a strong convention implemented around how secrets and environment
 # Permissions
 Within every Sentential project there is a `policy.json` file. This file is templated. The templated values come from Sententials Ontology which contains access to your environment variables as well as knowledge about the current caller and AWS account. At deploy time this policy document is templated and applied to your lambda. The resultant credentials available to either your local or your AWS lambda will be identical in access.
 
-#### [More on Templated Files](https://github.com/wheegee/sentential/wiki/0.-Initialize-Project)...
+#### [More on templated files](https://github.com/wheegee/sentential/wiki/0.-Initialize-Project)...
 
 # Partitions
 > :warning: This section describes a key configuration for Sentential which is camping on the environment variable `PARTITION`. I say "camping" because `PARTITION` is a really useful environment variable for a lot of different applications. We will be changing this in the near future to something more wise like `SNTL_ENV`.
