@@ -12,10 +12,61 @@ This phase leaves a large gap of unknowns between "it works on my machine" and "
 
 Sentential provides a methodology to handle all of these concerns in a language agnostic manner.
 
+### Verification
+```mermaid
+flowchart LR
+    subgraph Fix
+    edit_policy[edit policy.json]
+    modify_envs[sntl envs]
+    end
+
+    subgraph Verify
+    sntl_invoke[sntl invoke local]
+    sntl_logs[sntl logs local]
+    sntl_invoke --> sntl_logs --> sntl_invoke
+    end
+
+    subgraph Deploy
+    sntl_deploy[sntl deploy local]
+    end
+    
+    subgraph Build
+    sntl_build[sntl build]
+    end
+    
+    Build --> Deploy --> Verify --> Fix
+    Fix --> Verify
+    Verify --> Build
+```
+
+# Deployment
+```mermaid
+flowchart LR
+    subgraph Verify
+    sntl_invoke[sntl invoke aws]
+    sntl_logs[sntl logs aws]
+    sntl_invoke --> sntl_logs --> sntl_invoke
+    end
+
+    subgraph Deploy
+    sntl_deploy[sntl deploy aws]
+    end
+
+    subgraph Publish
+    sntl_publish[sntl publish]
+    end
+    
+    subgraph Build
+    sntl_build[sntl build]
+    end
+    
+    Build --> Publish --> Deploy --> Verify
+```
+
 ## The Artifact
 Our artifact will be a docker image and to a degree an AWS Policy Document. The image you work with locally is surprisingly called the "current working image". The policy document isn't quite considered an artifact to the same degree, because the policy may change while the deployed image may remain the same, but in terms of getting to deployment, they are rather inseparable.
 
-What's interesting about Lambda vs other container orchestration approaches is the shift in mentality surrounding what you are launching into. With Kube you might be selecting your container permissions from a canned set of roles available in the cluster. In serverless land, you simply write a policy allowing the least permissions for your particular situation. `polict.json` is a useful file during PR's to quickly assess how much damage this project _can_ do.
+What's interesting about Lambda vs other container orchestration approaches is the shift in mentality surrounding what you are launching into. With Kube you might be selecting your container permissions from a canned set of roles available in the cluster. In serverless land, you simply write a policy allowing the least permissions for your particular situation. `policy.json` is a useful file during PR's to quickly assess how much damage this project _can_ do.
 
 ## Special Sauce
 Sentential allows you to emulate lambdas locally as they will be run in AWS. This is a par-baked functionality provided by AWS, Sentential puts some conventions in to get it fully baked.
@@ -50,53 +101,3 @@ This convention is largely how you will manage deployment environments like `pro
 
 There is nothing special about `PARTITIONS`, they simply change the root namespace you are operating in. A development team can therefor share the state of a current branch, for example, by deploying to `PARTITION=$(git rev-parse HEAD)`. The possibilities are rather wide, and undoubtedly as Sentential is developed, more usage patterns will be codified. 
 
-# Development Flow
-```mermaid
-flowchart LR
-    subgraph Fix
-    edit_policy[edit policy.json]
-    modify_envs[sntl envs]
-    end
-
-    subgraph Verify
-    sntl_invoke[sntl invoke local]
-    sntl_logs[sntl logs local]
-    sntl_invoke --> sntl_logs --> sntl_invoke
-    end
-
-    subgraph Deploy
-    sntl_deploy[sntl deploy local]
-    end
-    
-    subgraph Build
-    sntl_build[sntl build]
-    end
-    
-    Build --> Deploy --> Verify --> Fix
-    Fix --> Verify
-    Verify --> Build
-```
-
-# Deployment Flow
-```mermaid
-flowchart LR
-    subgraph Verify
-    sntl_invoke[sntl invoke aws]
-    sntl_logs[sntl logs aws]
-    sntl_invoke --> sntl_logs --> sntl_invoke
-    end
-
-    subgraph Deploy
-    sntl_deploy[sntl deploy aws]
-    end
-
-    subgraph Publish
-    sntl_publish[sntl publish]
-    end
-    
-    subgraph Build
-    sntl_build[sntl build]
-    end
-    
-    Build --> Publish --> Deploy --> Verify
-```
