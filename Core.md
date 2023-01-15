@@ -10,7 +10,7 @@ This phase leaves a large gap of unknowns between "it works on my machine" and "
 3. Environment Variables
 4. Secrets
 
-Sentential provides a methodology to handle all of these concerns in a language agnostic manner.
+Sentential provides a methodology to handle all of these concerns in a language agnostic manner and the ability to truly verify it's AWS integrated behaviors before leaving our dev machine.
 
 ### Verification
 ```mermaid
