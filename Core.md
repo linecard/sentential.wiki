@@ -49,13 +49,6 @@ This convention is largely how you will manage deployment environments like `pro
 There is nothing special about `PARTITIONS`, they simply change the root namespace you are operating in. A development team can therefor share the state of a current branch, for example, by deploying to `PARTITION=$(git rev-parse HEAD)`. The possibilities are rather wide, and undoubtedly as Sentential is developed, more usage patterns will be codified. 
 
 # Development Flow
-## High Level
-```mermaid
-flowchart LR;
-    Build-->Deploy-->Verify-->Build
-```
-## Granular
-
 ```mermaid
 flowchart LR
     subgraph Fix
@@ -83,13 +76,6 @@ flowchart LR
 ```
 
 # Deployment Flow
-## High Level
-```mermaid
-flowchart LR;
-    Build --> Publish --> Deploy--> Verify
-```
-## Granular
-
 ```mermaid
 flowchart LR
     subgraph Verify
