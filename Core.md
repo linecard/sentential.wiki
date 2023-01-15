@@ -13,7 +13,9 @@ This phase leaves a large gap of unknowns between "it works on my machine" and "
 Sentential provides a methodology to handle all of these concerns in a language agnostic manner.
 
 ## The Artifact
-Our artifact will be a docker image and to a degree an AWS Policy Document. The image play with locally is called the "current working image". The policy document isn't quite considered an artifact, because the policy may change while the deployed image may remain the same, but in terms of getting to deployment, they are rather inseparable.
+Our artifact will be a docker image and to a degree an AWS Policy Document. The image you work with locally is surprisingly called the "current working image". The policy document isn't quite considered an artifact to the same degree, because the policy may change while the deployed image may remain the same, but in terms of getting to deployment, they are rather inseparable.
+
+What's interesting about Lambda vs other container orchestration approaches is the shift in mentality surrounding what you are launching into. With Kube you might be selecting your container permissions from a canned set of roles available in the cluster. In serverless land, you simply write a policy allowing the least permissions for your particular situation. `polict.json` is a useful file during PR's to quickly assess how much damage this project _can_ do.
 
 ## Special Sauce
 Sentential allows you to emulate lambdas locally as they will be run in AWS. This is a par-baked functionality provided by AWS, Sentential puts some conventions in to get it fully baked.
