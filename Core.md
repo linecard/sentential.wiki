@@ -40,6 +40,8 @@ Within every Sentential project there is a `policy.json` file. This file is temp
 By default `policy.json` contains access grants to allow the lambda to be invoked, as well as to allow it to pull it's own enviroment/secrets from ssm.
 
 # Partitions
+> :warning: This section describes a key configuration for Sentential which is camping on the environment variable `PARTITION`. I say "camping" because `PARTITION` is a really useful environment variable for a lot of different applications. We will be changing this in the near future to something more wise like `SNTL_ENV`.
+
 Every Sentential project partitions it's state based on two fundamental keys. The `PARTITION` and the name of the repository. All resources including policies, roles, lambdas and SSM parameters are namespaced accordingly. By default, Sentential sets your `PARTITION` to equal your AWS user ID. Though it may make sense for you to apply a more readable/meaningful `PARTITION` name as default to your `~/.bashrc` or respective `rc` file.
 
 This convention is largely how you will manage deployment environments like `prod`, `qa`, `ci` etc. When a developer operates in their default `PARTITION` they should not have cloud state conflicts with other developers. The process of interacting with a singleton namespace such as `prod` is as simple as prepending your commands with `PARTITION=prod sntl`. Access control to such partitions can be handled via IAM conditions, or one simply have seperate accounts for such partitions.
