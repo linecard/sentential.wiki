@@ -101,3 +101,5 @@ This convention is largely how you will manage deployment environments like `pro
 
 There is nothing special about `PARTITIONS`, they simply change the root namespace you are operating in. A development team can therefor share the state of a current branch, for example, by deploying to `PARTITION=$(git rev-parse HEAD)`. The possibilities are rather wide, and undoubtedly as Sentential is developed, more usage patterns will be codified. 
 
+# Templated Files
+See [0. Initialize Project](https://github.com/wheegee/sentential/wiki/0.-Initialize-Project)
